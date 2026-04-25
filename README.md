@@ -41,8 +41,4 @@ This project was created as a frontend practice assignment to demonstrate respon
 2. Open `index.html` in a browser
 3. Use navigation to explore different sections
 
----
 
-## Author
-
-Frontend Internship Project
