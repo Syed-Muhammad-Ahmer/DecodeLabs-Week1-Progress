@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Architecture</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --mocha: #A5956F;
+      --blue: #A0D4E0;
+      --grey: #F2F0EA;
+      --dark: #2b2b2b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: var(--grey);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    header {
+      background: white;
+      position: sticky;
+      top: 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      z-index: 1000;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .logo {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .nav-links {
+      display: none;
+      flex-direction: column;
+      gap: 1rem;
+      position: absolute;
+      top: 60px;
+      right: 10px;
+      background: white;
+      padding: 1rem;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .nav-links.active {
+      display: flex;
+    }
+
+    .menu-btn {
+      cursor: pointer;
+      font-size: 1.5rem;
+    }
+
+    .hero {
+      padding: 3rem 1rem;
+      text-align: center;
+      background: linear-gradient(135deg, var(--blue), var(--mocha));
+      color: white;
+    }
+
+    .hero h1 {
+      font-family: 'Inter';
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .btn {
+      margin-top: 1.5rem;
+      padding: 0.7rem 1.5rem;
+      border: none;
+      border-radius: 25px;
+      background: white;
+      color: var(--dark);
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      background: white;
+      margin-top: 2rem;
+    }
+
+    /* --- NAVBAR FIXES --- */
+    .nav-links a {
+      text-decoration: none;
+      color: var(--dark);
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      padding: 0.4rem 0.6rem;
+      border-radius: 8px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .nav-links a:hover {
+      background: var(--blue);
+      color: white;
+    }
+
+    .menu-btn {
+      background: var(--blue);
+      color: white;
+      padding: 0.3rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .menu-btn:hover {
+      opacity: 0.8;
+    }
+
+  
+    @media(min-width: 768px) {
+      .nav-links {
+        position: static;
+        display: flex !important;
+        flex-direction: row;
+        background: none;
+        box-shadow: none;
+      }
+
+      .menu-btn {
+        display: none;
+      }
+
+      main {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+  
+    @media(min-width: 1024px) {
+      main {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">My Project</div>
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+    <div class="nav-links" id="navLinks">
+      <a href="#">Home</a>
+      <a href="#">Projects</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+ 
+        <h1>Build the Future</h1>
+  <p>A mobile-first responsive architecture crafted with pure HTML, CSS, and JavaScript.</p>
+  <button class="btn" onclick="alert('Action Triggered')">Get Started</button>
+</section>
+
+<main>
+  <article class="card">
+    <h3>Semantic HTML</h3>
+    <p>Accessible and meaningful structure improves both SEO and usability.</p>
+  </article>
+
+  <article class="card">
+    <h3>Responsive Design</h3>
+    <p>Mobile-first layout adapts seamlessly across all screen sizes.</p>
+  </article>
+
+  <article class="card">
+    <h3>Clean UI</h3>
+    <p>Minimal design with warm tones and strong readability.</p>
+  </article>
+
+  <article class="card">
+    <h3>Performance</h3>
+    <p>Lightweight and fast with no frameworks or heavy dependencies.</p>
+  
+</article>
+
+  <article class="card">
+    <h3>Flexbox & Grid</h3>
+
+    <p>Modern CSS layout techniques ensure scalable structure.</p>
+  </article>
+
+  <article class="card">
+    <h3>Interactivity</h3>
+        
+    <p>Basic JavaScript enhances user experience without complexity.</p>
+  </article>
+</main>
+
+<footer>
+  <p>© 2026 Ahmer's Week 1</p>
+        
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('active');
+  }
+</script>
+
+</body>
+</html>
