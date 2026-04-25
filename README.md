@@ -41,4 +41,19 @@ This project was created as a frontend practice assignment to demonstrate respon
 2. Open `index.html` in a browser
 3. Use navigation to explore different sections
 
+## Screenshots
+---
+<img width="536" height="921" alt="image" src="https://github.com/user-attachments/assets/a128048e-803d-4a96-bb93-57b18f625d1a" /> 
+
+---
+
+<img width="536" height="919" alt="image" src="https://github.com/user-attachments/assets/a1221763-34d3-43c1-baf2-fc5d8728a8b9" />
+
+---
+
+<img width="1900" height="913" alt="image" src="https://github.com/user-attachments/assets/b0a33553-664b-4305-8233-1df916bfd64a" />
+
+---
+
+
 
